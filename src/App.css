@@ -1,31 +1,326 @@
-.App {
+/* --- Global Variables & Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@600&display=swap');
+
+:root {
+  --bg-color: #ffffff;
+  --surface: #ffffff;
+  --text-main: #111111;
+  --text-muted: #71717a;
+  --border: #e4e4e7;
+  --black: #000000;
+  --white: #ffffff;
+  --radius: 0px; /* ลดความโค้งให้ดูเฉียบคม */
+  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif; /* ฟอนต์สไตล์โมเดิร์นคลีน */
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Navbar --- */
+.navbar {
+  background: var(--surface);
+  color: var(--text-main);
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar h1 {
+  margin: 0;
+  font-family: 'Playfair Display', serif; /* ฟอนต์หัวข้อสไตล์นิตยสาร/แบรนด์เนม */
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cart {
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.cart:hover {
+  border-bottom: 1px solid var(--black);
+}
+
+/* --- Search Section --- */
+.search-section {
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px 30px;
+  gap: 15px;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 500px;
+  padding: 15px 0;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-input:focus {
+  border-bottom-color: var(--black);
+}
+
+.search-input::placeholder {
+  color: #a1a1aa;
+  font-weight: 300;
+}
+
+.search-clear {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.search-clear:hover {
+  color: var(--black);
+}
+
+/* --- Book Grid --- */
+.book-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 40px;
+  padding: 0 40px 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* --- Book Card --- */
+.book-card {
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.book-card:hover .img-wrapper img {
+  transform: scale(1.03);
+}
+
+.img-wrapper {
+  overflow: hidden;
+  margin-bottom: 20px;
+  background: #f4f4f5;
+}
+
+.book-card img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.book-card h3 {
+  margin: 0 0 5px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-card p {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 300;
+}
+
+.book-card .price {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--black);
+  margin-bottom: 15px;
+}
+
+/* --- Buttons --- */
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+button {
+  font-family: 'Inter', sans-serif;
+  border: 1px solid var(--black);
+  border-radius: var(--radius);
+  padding: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.detail-btn { 
+  background: transparent; 
+  color: var(--black); 
+}
+.detail-btn:hover { 
+  background: var(--black); 
+  color: var(--white); 
+}
+
+.cart-btn { 
+  background: var(--black); 
+  color: var(--white); 
+}
+.cart-btn:hover { 
+  background: transparent; 
+  color: var(--black); 
+}
+
+.delete-btn { 
+  background: transparent; 
+  color: var(--text-muted); 
+  border-color: var(--border);
+}
+.delete-btn:hover { 
+  border-color: var(--black);
+  color: var(--black); 
+}
+
+/* --- Modals --- */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 255, 255, 0.9); /* พื้นหลังขาวขุ่น */
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.4s ease;
+}
+
+.modal {
+  background: var(--surface);
+  padding: 50px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08); /* เงาฟุ้งๆ ดูแพง */
+  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-size: 1.5rem;
+  font-weight: 300;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  transform: rotate(90deg);
+}
+
+/* Modal Content specific */
+.modal-book-img {
+  width: 220px;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.modal h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.modal p {
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.8;
+  text-align: center;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* --- Cart List --- */
+.cart-list { margin-top: 30px; }
+.cart-item {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.App-link {
-  color: #61dafb;
+.cart-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  justify-content: flex-end;
 }
 
-.heart {
-  color: #ff0000;
-}
-
-.small {
+.cart-actions button {
+  padding: 6px 12px;
   font-size: 0.75rem;
+  border: 1px solid var(--border);
 }
+
+.cart-total {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--black);
+  display: block;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--black);
+}
+
+.loading { 
+  text-align: center; 
+  font-size: 1rem; 
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 80px; 
+  color: var(--text-muted); 
+}
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
